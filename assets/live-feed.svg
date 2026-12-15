@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 190" fill="none" role="img" aria-label="Two price feeds: a WebSocket that pushes every coin that moved about once a second, and a REST poll of the whole market every 10 seconds. When the socket goes silent for 15 seconds it is dropped and reconnected, and prices keep arriving over REST in the meantime.">
+<style>
+.heat{animation:heat 2.4s ease-in-out infinite alternate}
+@keyframes heat{from{opacity:.45}to{opacity:1}}
+.feed{animation:feed 1.6s linear infinite}
+@keyframes feed{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@media (prefers-color-scheme: light){.title{fill:#1f2328}.sub{fill:#59636e}.line{stroke:#d6ccc3}.ground{stroke:#ddd3ca}.grid{fill:#e2d8cf}.acc{fill:#b4532f}.accs{stroke:#b4532f}.dots{fill:#c15f3c;filter:none}.glowf{filter:none}.core{fill:url(#coreLight)}.zone{opacity:.05}.hub{fill:#c15f3c}}
+
+.spin{transform-origin:724px 96px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dog{opacity:0;animation:dog 10s linear infinite}
+@keyframes dog{0%,55%{opacity:0}58%,78%{opacity:1}81%,100%{opacity:0}}
+.back{opacity:0;animation:back 10s linear infinite}
+@keyframes back{0%,80%{opacity:0}82%,92%{opacity:1}95%,100%{opacity:0}}
+</style>
+<defs>
+  <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="core" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ff7a3d" stop-opacity=".22"/>
+    <stop offset="100%" stop-color="#ff7a3d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="coreLight" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#c15f3c" stop-opacity=".08"/>
+    <stop offset="100%" stop-color="#c15f3c" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="wsmask" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="190">
+    <rect x="0" y="0" width="880" height="190" fill="white"/>
+    <rect y="30" height="80" fill="black" x="140" width="0">
+      <animate attributeName="width" dur="10s" repeatCount="indefinite" values="0;0;196;620;620;0;0" keyTimes="0;0.519;0.52;0.6;0.8;0.95;1"/>
+      <animate attributeName="x" dur="10s" repeatCount="indefinite" values="140;140;140;140;140;760;760" keyTimes="0;0.519;0.52;0.6;0.8;0.95;1"/>
+    </rect>
+  </mask>
+  <path id="ws" d="M150 62 H600 C 660 62, 676 96, 704 96"/>
+  <path id="rest" d="M150 130 H600 C 660 130, 676 96, 704 96"/>
+</defs>
+<line class="ground" x1="44" y1="180" x2="836" y2="180" stroke="#241c17" stroke-dasharray="2 7"/>
+<text class="title" x="44" y="92" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="3" fill="#f4f3ee">BINANCE</text>
+<text class="sub" x="44" y="110" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">300 coins</text>
+
+<g class="line" stroke="#3a2f27" stroke-width="1.5" stroke-dasharray="3 6">
+  <use href="#ws" class="feed"/><use href="#rest" class="feed"/>
+</g>
+
+<text class="acc" x="180" y="44" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="2.5" fill="#e0855c">WEBSOCKET</text>
+<text class="sub" x="290" y="44" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">every coin that moved, about once a second</text>
+<text class="acc" x="180" y="154" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="2.5" fill="#e0855c">REST</text>
+<text class="sub" x="232" y="154" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">the whole market every 10 seconds</text>
+
+<g class="dots" fill="#ffa06b" filter="url(#glow)" mask="url(#wsmask)">
+  <circle r="3"><animateMotion dur="1.5s" begin="-0.0s" repeatCount="indefinite"><mpath href="#ws"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="1.5s" begin="-0.3s" repeatCount="indefinite"><mpath href="#ws"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="1.5s" begin="-0.6s" repeatCount="indefinite"><mpath href="#ws"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="1.5s" begin="-0.9s" repeatCount="indefinite"><mpath href="#ws"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="1.5s" begin="-1.2s" repeatCount="indefinite"><mpath href="#ws"/></animateMotion></circle>
+</g>
+<g class="dots" fill="#ffa06b" filter="url(#glow)" opacity=".75">
+  <circle r="3"><animateMotion dur="4.8s" begin="-0.0s" repeatCount="indefinite"><mpath href="#rest"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="4.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#rest"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="4.8s" begin="-3.2s" repeatCount="indefinite"><mpath href="#rest"/></animateMotion></circle>
+</g>
+
+<g class="dog">
+  <circle cx="330" cy="62" r="6" stroke="#c15f3c" stroke-width="1.5" fill="none"/>
+  <path d="M327 59 L333 65 M333 59 L327 65" stroke="#c15f3c" stroke-width="1.5"/>
+  <text x="346" y="96" font-family="Consolas, Menlo, monospace" font-size="11" letter-spacing="2" fill="#e0855c" class="acc">SILENT FOR 15s · RECONNECTING</text>
+</g>
+<g class="back">
+  <text x="346" y="96" font-family="Consolas, Menlo, monospace" font-size="11" letter-spacing="2" fill="#e0855c" class="acc">RECONNECTED</text>
+</g>
+
+<circle cx="724" cy="96" r="36" fill="url(#core)" class="heat core"/>
+<g class="spin"><circle class="glowf" cx="724" cy="96" r="18" stroke="#c15f3c" stroke-width="3" stroke-dasharray="6 6.2" fill="none" filter="url(#glow)"/></g>
+<circle cx="724" cy="96" r="3.5" fill="#ffd9c2" class="heat hub"/>
+<text class="title" x="764" y="92" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="3" fill="#f4f3ee">LIVE PRICE</text>
+<text class="sub" x="764" y="109" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">and live RSI</text>
+
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" fill="none" role="img" aria-label="An RSI line crosses under 30 and the alert fires once. While it stays under 30 nothing repeats; once it leaves, the alert re-arms and fires again on the next cross. Each alert is pushed to the phone, even with the app closed.">
+<style>
+.heat{animation:heat 2.4s ease-in-out infinite alternate}
+@keyframes heat{from{opacity:.45}to{opacity:1}}
+.feed{animation:feed 1.6s linear infinite}
+@keyframes feed{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@media (prefers-color-scheme: light){.title{fill:#1f2328}.sub{fill:#59636e}.line{stroke:#d6ccc3}.ground{stroke:#ddd3ca}.grid{fill:#e2d8cf}.acc{fill:#b4532f}.accs{stroke:#b4532f}.dots{fill:#c15f3c;filter:none}.glowf{filter:none}.core{fill:url(#coreLight)}.zone{opacity:.05}.hub{fill:#c15f3c}}
+</style>
+<defs>
+  <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <path id="p1" d="M206.5 122.6 C 326.5 2.6, 640 30, 712 60"/>
+  <path id="p2" d="M582.7 122.6 C 622.7 42.6, 680 40, 712 60"/>
+</defs>
+<line class="ground" x1="44" y1="190" x2="836" y2="190" stroke="#241c17" stroke-dasharray="2 7"/>
+<text class="title" x="44" y="30" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="3" fill="#f4f3ee">ALERT</text>
+<text class="sub" x="104" y="30" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">RSI under 30 on 4h</text>
+
+<rect class="zone" x="80" y="122.6" width="560" height="35.4" fill="#c15f3c" opacity=".07"/>
+<line class="line" x1="80" y1="122.6" x2="640" y2="122.6" stroke="#3a2f27" stroke-width="1.5" stroke-dasharray="3 6"/>
+<text class="sub" x="70" y="126.6" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">30</text>
+
+<path class="accs" d="M80.0 61.2 C 85.5 63.6, 102.0 70.3, 112.9 75.4 C 123.9 80.5, 134.9 86.4, 145.9 91.9 C 156.9 97.4, 167.8 102.9, 178.8 108.4 C 189.8 113.9, 200.8 120.2, 211.8 125.0 C 222.7 129.7, 233.7 133.6, 244.7 136.8 C 255.7 139.9, 266.7 142.3, 277.6 143.8 C 288.6 145.4, 299.6 146.6, 310.6 146.2 C 321.6 145.8, 332.5 143.8, 343.5 141.5 C 354.5 139.1, 365.5 136.4, 376.5 132.0 C 387.5 127.7, 398.4 122.2, 409.4 115.5 C 420.4 108.8, 431.4 99.0, 442.4 91.9 C 453.3 84.8, 464.3 75.0, 475.3 73.0 C 486.3 71.1, 497.3 75.8, 508.2 80.1 C 519.2 84.4, 530.2 92.7, 541.2 99.0 C 552.2 105.3, 563.1 112.0, 574.1 117.9 C 585.1 123.8, 596.1 130.5, 607.1 134.4 C 618.0 138.3, 634.5 140.3, 640.0 141.5" stroke="#e0855c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="612.3" stroke-dashoffset="489.8">
+  <animate attributeName="stroke-dashoffset" dur="10.0s" repeatCount="indefinite" values="489.8;489.8;0;0;489.8;489.8" keyTimes="0;0.04;0.7;0.975;0.98;1"/>
+  <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.04;0.92;0.97;1"/>
+</path>
+
+<g opacity="0"><animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.065;0.085;0.920;0.97;1"/>
+  <circle class="dots" cx="206.5" cy="122.6" r="5" fill="#ffa06b" filter="url(#glow)"/>
+  <text class="acc" x="215.5" y="113.6" font-family="Consolas, Menlo, monospace" font-size="11" letter-spacing="2" fill="#e0855c">FIRED</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.198;0.218;0.920;0.97;1"/>
+  <text class="sub" x="301.7" y="163.5" text-anchor="middle" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">still under 30, no repeat</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.331;0.351;0.920;0.97;1"/>
+  <circle cx="397.0" cy="122.6" r="4" stroke="#c15f3c" stroke-width="1.5" fill="none"/>
+  <text class="sub" x="388.0" y="113.6" text-anchor="end" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">left, re-armed</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.618;0.638;0.920;0.97;1"/>
+  <circle class="dots" cx="582.7" cy="122.6" r="5" fill="#ffa06b" filter="url(#glow)"/>
+  <text class="acc" x="591.7" y="113.6" font-family="Consolas, Menlo, monospace" font-size="11" letter-spacing="2" fill="#e0855c">FIRED</text>
+</g>
+
+<text class="title" x="724" y="64" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="3" fill="#f4f3ee">PUSH</text>
+<text class="sub" x="724" y="81" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">to the phone,</text>
+<text class="sub" x="724" y="96" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">even with the app closed</text>
+<circle cx="712" cy="60" r="3.5" fill="#c15f3c"/>
+
+<g class="dots" fill="#ffa06b" filter="url(#glow)">
+  <circle r="3.2" opacity="0">
+    <animateMotion dur="10.0s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.065;0.155;1" calcMode="linear"><mpath href="#p1"/></animateMotion>
+    <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.065;0.070;0.155;0.165;1"/>
+  </circle>
+  <circle r="3.2" opacity="0">
+    <animateMotion dur="10.0s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.618;0.708;1" calcMode="linear"><mpath href="#p2"/></animateMotion>
+    <animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.618;0.623;0.708;0.718;1"/>
+  </circle>
+</g>
+
+</svg>

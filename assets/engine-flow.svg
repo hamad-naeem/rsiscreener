@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 190" fill="none" role="img" aria-label="How data moves: Binance prices stream into one server engine that keeps RSI for 300 coins on 15 timeframes, and that one cache feeds the grid, scans, alerts and the public coin pages.">
+<style>
+.spin{transform-origin:404px 86px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.heat{animation:heat 2.4s ease-in-out infinite alternate}
+@keyframes heat{from{opacity:.45}to{opacity:1}}
+.feed{animation:feed 1.6s linear infinite}
+@keyframes feed{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@media (prefers-color-scheme: light){.title{fill:#1f2328}.sub{fill:#59636e}.line{stroke:#d6ccc3}.ground{stroke:#ddd3ca}.acc{fill:#b4532f}.dots{fill:#c15f3c;filter:none}.glowf{filter:none}.core{fill:url(#coreLight)}.hub{fill:#c15f3c}}
+</style>
+
+<defs>
+  <radialGradient id="core" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ff7a3d" stop-opacity=".22"/>
+    <stop offset="100%" stop-color="#ff7a3d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="coreLight" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#c15f3c" stop-opacity=".08"/>
+    <stop offset="100%" stop-color="#c15f3c" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <path id="in" d="M146 86 H372"/>
+  <path id="o1" d="M431 77 C 520 77, 540 34, 628 34"/>
+  <path id="o2" d="M434 83 C 520 83, 540 70, 628 70"/>
+  <path id="o3" d="M434 89 C 520 89, 540 106, 628 106"/>
+  <path id="o4" d="M431 95 C 520 95, 540 142, 628 142"/>
+</defs>
+
+<!-- ground, shared with the crate scene -->
+<line class="ground" x1="44" y1="176" x2="836" y2="176" stroke="#241c17" stroke-dasharray="2 7"/>
+
+<!-- source -->
+<text class="title" x="44" y="82" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="3" fill="#f4f3ee">BINANCE</text>
+<text class="sub" x="44" y="100" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">public API, no key</text>
+
+<!-- intake line -->
+<use href="#in" stroke="#3a2f27" stroke-width="1.5" stroke-dasharray="3 6" class="feed line"/>
+
+<!-- engine: the crate's pac-dot wheel, turning -->
+<circle cx="404" cy="86" r="46" fill="url(#core)" class="heat core"/>
+<g class="spin">
+  <circle class="glowf" cx="404" cy="86" r="22" stroke="#c15f3c" stroke-width="3" stroke-dasharray="7 7.4" fill="none" filter="url(#glow)"/>
+</g>
+<circle cx="404" cy="86" r="4" fill="#ffd9c2" class="heat hub"/>
+<text class="title" x="404" y="38" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="3" fill="#f4f3ee">ENGINE</text>
+<text class="sub" x="404" y="140" text-anchor="middle" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">300 coins × 15 timeframes</text>
+<text class="sub" x="404" y="156" text-anchor="middle" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">one cache, every user</text>
+
+<!-- outputs -->
+<g stroke="#3a2f27" stroke-width="1.5" stroke-dasharray="3 6">
+  <use href="#o1" class="feed line"/><use href="#o2" class="feed line"/><use href="#o3" class="feed line"/><use href="#o4" class="feed line"/>
+</g>
+
+<g class="acc" font-family="Consolas, Menlo, monospace" font-size="12" letter-spacing="2.5" fill="#e0855c">
+  <text x="646" y="38">GRID</text>
+  <text x="646" y="74">SCANS</text>
+  <text x="646" y="110">ALERTS</text>
+  <text x="646" y="146">COIN PAGES</text>
+</g>
+<g class="sub" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" fill="#7d756c">
+  <text x="754" y="38">about once a second</text>
+  <text x="754" y="74">any rule, all 300</text>
+  <text x="754" y="110">to the phone</text>
+  <text x="754" y="146">read by Google</text>
+</g>
+<g fill="#c15f3c">
+  <circle cx="632" cy="34" r="3"/><circle cx="632" cy="70" r="3"/><circle cx="632" cy="106" r="3"/><circle cx="632" cy="142" r="3"/>
+</g>
+
+<!-- pac-dots carrying data -->
+<g class="dots" fill="#ffa06b" filter="url(#glow)">
+  <circle r="3.2"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#in"/></animateMotion></circle>
+  <circle r="3.2"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#in"/></animateMotion></circle>
+  <circle r="3.2"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#in"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="2.6s" begin="-0.2s" repeatCount="indefinite"><mpath href="#o1"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="2.6s" begin="-0.9s" repeatCount="indefinite"><mpath href="#o2"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="2.6s" begin="-1.5s" repeatCount="indefinite"><mpath href="#o3"/></animateMotion></circle>
+  <circle r="3"><animateMotion dur="2.6s" begin="-2.1s" repeatCount="indefinite"><mpath href="#o4"/></animateMotion></circle>
+</g>
+</svg>
